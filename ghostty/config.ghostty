@@ -31,7 +31,11 @@ mouse-hide-while-typing = true
 # Left Option acts as Alt for Neovim shortcuts. Right Option still types symbols.
 macos-option-as-alt = left
 
-# The cursor stretches and snaps to its new spot when it jumps. Settings are at the top of the file.
-# For the thinner slash instead, change cursor_warp to cursor_sweep.
-# From https://github.com/sahaj-b/cursor-shaders (MIT)
+# Cursor effects: a fading trail when the cursor jumps, and a small ripple when it changes
+# shape (such as entering insert mode in Neovim). Settings are at the top of each file.
+# For a thinner slash instead of the trail, change cursor_warp to cursor_sweep.
+# From https://github.com/sahaj-b/cursor-shaders (MIT), using its "faded warp + ripple" example.
 custom-shader = ~/dotfiles/ghostty/shaders/cursor_warp.glsl
+custom-shader = ~/dotfiles/ghostty/shaders/ripple_cursor.glsl
+# Keep animating when unfocused, otherwise the ripple freezes on screen.
+custom-shader-animation = always
