@@ -30,3 +30,7 @@ macos-titlebar-style = hidden
 mouse-hide-while-typing = true
 # Left Option acts as Alt for Neovim shortcuts. Right Option still types symbols.
 macos-option-as-alt = left
+
+# A red slash follows the cursor when it jumps. Speed and length are at the top of the file.
+# From https://github.com/sahaj-b/cursor-shaders (MIT)
+custom-shader = ~/dotfiles/ghostty/shaders/cursor_sweep.glsl
