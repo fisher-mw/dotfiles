@@ -25,6 +25,6 @@ require("lazy").setup({
   install = { colorscheme = { "tokyonight", "habamax" } },
   checker = { enabled = false }, -- update when you choose to, with :Lazy update
   performance = {
-    rtp = { disabled_plugins = { "gzip", "tarPlugin", "tohtml", "tutor", "zipPlugin" } },
+    rtp = { disabled_plugins = { "gzip", "tarPlugin", "tohtml", "zipPlugin" } },
   },
 })
