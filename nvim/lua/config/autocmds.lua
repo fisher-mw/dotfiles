@@ -1,0 +1,1 @@
+-- Your automatic commands. LazyVim's defaults load first.

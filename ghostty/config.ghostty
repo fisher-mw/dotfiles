@@ -1,0 +1,10 @@
+# Ghostty terminal. Every option: https://ghostty.org/docs/config/reference
+font-family = JetBrainsMono Nerd Font
+font-size = 14
+theme = TokyoNight Moon
+window-padding-x = 8
+window-padding-y = 6
+macos-titlebar-style = hidden
+mouse-hide-while-typing = true
+# Left Option acts as Alt for Neovim shortcuts. Right Option still types symbols.
+macos-option-as-alt = left

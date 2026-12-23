@@ -1,0 +1,92 @@
+#!/bin/sh
+# dev: open a project folder as one tmux session with editor, shell and agent.
+set -eu
+
+usage() {
+  cat <<'EOF'
+Usage: dev [--no-ai] [folder]
+
+  dev                 pick a folder from a list
+  dev .               open this folder
+  dev --no-ai folder  open a folder with AI off
+
+A folder with a .noai file in it, or in any folder above it, always opens
+with AI off. Settings are in ~/.config/dev/config.
+EOF
+}
+
+DEV_ROOTS="$HOME/code:$HOME/school"
+DEV_AGENT="claude"
+config="${XDG_CONFIG_HOME:-$HOME/.config}/dev/config"
+# shellcheck source=/dev/null
+[ -f "$config" ] && . "$config"
+
+ai=1
+target=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --no-ai) ai=0 ;;
+    -h | --help) usage; exit 0 ;;
+    -*) usage >&2; exit 2 ;;
+    *) target="$1" ;;
+  esac
+  shift
+done
+
+list_folders() {
+  old_ifs="$IFS"
+  IFS=:
+  for root in $DEV_ROOTS; do
+    [ -d "$root" ] || continue
+    find "$root" -mindepth 1 -maxdepth 2 -type d \
+      ! -path '*/.*' ! -name node_modules ! -path '*/node_modules/*' 2>/dev/null || true
+  done
+  IFS="$old_ifs"
+  # Folders you visit often, if zoxide is installed
+  zoxide query --list 2>/dev/null || true
+}
+
+if [ -z "$target" ]; then
+  # Exit status 130 means you pressed Esc.
+  target=$(list_folders | awk '!seen[$0]++' | fzf --prompt='Folder> ' --reverse --preview 'ls -A {}') || exit 0
+fi
+
+[ -d "$target" ] || { echo "dev: not a folder: $target" >&2; exit 1; }
+dir=$(cd "$target" && pwd -P)
+
+# Look for a .noai file here and in every folder above
+look="$dir"
+while :; do
+  [ -e "$look/.noai" ] && ai=0
+  [ "$look" = / ] && break
+  look=$(dirname "$look")
+done
+
+# tmux does not allow dots or colons in session names
+name=$(basename "$dir" | tr -c 'A-Za-z0-9_\n-' '_')
+[ "$ai" = 0 ] && name="$name-noai"
+
+# Two different folders with the same name get different sessions
+if tmux has-session -t "=$name" 2>/dev/null; then
+  existing=$(tmux display-message -p -t "=$name:" '#{session_path}')
+  [ "$existing" = "$dir" ] || name="$name-$(printf '%s' "$dir" | cksum | cut -d' ' -f1)"
+fi
+
+if ! tmux has-session -t "=$name" 2>/dev/null; then
+  cols=$(tput cols 2>/dev/null || echo 200)
+  rows=$(tput lines 2>/dev/null || echo 50)
+  editor=$(tmux new-session -d -P -F '#{pane_id}' -s "$name" -c "$dir" -e "NVIM_AI=$ai" -x "$cols" -y "$rows")
+  if [ "$ai" = 1 ] && [ -n "$DEV_AGENT" ] && command -v "${DEV_AGENT%% *}" >/dev/null 2>&1; then
+    agent=$(tmux split-window -d -h -l 35% -P -F '#{pane_id}' -t "$editor" -c "$dir")
+    tmux send-keys -t "$agent" "$DEV_AGENT" Enter
+  fi
+  tmux split-window -d -v -l 25% -t "$editor" -c "$dir"
+  tmux send-keys -t "$editor" "nvim ." Enter
+  tmux select-pane -t "$editor"
+fi
+
+if [ -n "${TMUX:-}" ]; then
+  tmux switch-client -t "=$name"
+else
+  exec tmux attach-session -t "=$name"
+fi

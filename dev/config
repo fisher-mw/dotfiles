@@ -1,0 +1,8 @@
+# Settings for the `dev` command. This is a shell file.
+
+# Folders that hold your projects, separated by colons.
+DEV_ROOTS="$HOME/code:$HOME/school"
+
+# The command line AI agent to open beside the editor: claude, codex, gemini,
+# opencode and so on. Leave it empty for no agent pane.
+DEV_AGENT="claude"
