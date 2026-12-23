@@ -31,6 +31,7 @@ mouse-hide-while-typing = true
 # Left Option acts as Alt for Neovim shortcuts. Right Option still types symbols.
 macos-option-as-alt = left
 
-# A red slash follows the cursor when it jumps. Speed and length are at the top of the file.
+# The cursor stretches and snaps to its new spot when it jumps. Settings are at the top of the file.
+# For the thinner slash instead, change cursor_warp to cursor_sweep.
 # From https://github.com/sahaj-b/cursor-shaders (MIT)
-custom-shader = ~/dotfiles/ghostty/shaders/cursor_sweep.glsl
+custom-shader = ~/dotfiles/ghostty/shaders/cursor_warp.glsl
