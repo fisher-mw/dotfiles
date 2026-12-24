@@ -34,7 +34,4 @@ return {
       })
     end,
   },
-
-  -- Theme. Swap in any other colorscheme plugin here.
-  { "folke/tokyonight.nvim", opts = { style = "moon" } },
 }

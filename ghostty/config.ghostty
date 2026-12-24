@@ -1,10 +1,41 @@
 # Ghostty terminal. Every option: https://ghostty.org/docs/config/reference
 font-family = JetBrainsMono Nerd Font
 font-size = 14
-theme = TokyoNight Moon
+# Red and grey, matching nvim/colors/tokyonight-brutal.lua
+background = #1c1b1d
+foreground = #cdc8c8
+cursor-color = #d9666c
+cursor-text = #100f11
+selection-background = #54282d
+selection-foreground = #cdc8c8
+palette = 0=#161517
+palette = 1=#d9666c
+palette = 2=#a9b096
+palette = 3=#cdb58f
+palette = 4=#929ca6
+palette = 5=#c98a94
+palette = 6=#95a8a2
+palette = 7=#a8a2a3
+palette = 8=#6e6769
+palette = 9=#e8868a
+palette = 10=#bcc3a9
+palette = 11=#dcc8a6
+palette = 12=#a7b1bb
+palette = 13=#dba3ab
+palette = 14=#aabcb6
+palette = 15=#cdc8c8
 window-padding-x = 8
 window-padding-y = 6
 macos-titlebar-style = hidden
 mouse-hide-while-typing = true
 # Left Option acts as Alt for Neovim shortcuts. Right Option still types symbols.
 macos-option-as-alt = left
+
+# Cursor effects: a fading trail when the cursor jumps, and a small ripple when it changes
+# shape (such as entering insert mode in Neovim). Settings are at the top of each file.
+# For a thinner slash instead of the trail, change cursor_warp to cursor_sweep.
+# From https://github.com/sahaj-b/cursor-shaders (MIT), using its "faded warp + ripple" example.
+custom-shader = ~/dotfiles/ghostty/shaders/cursor_warp.glsl
+custom-shader = ~/dotfiles/ghostty/shaders/ripple_cursor.glsl
+# Keep animating when unfocused, otherwise the ripple freezes on screen.
+custom-shader-animation = always
