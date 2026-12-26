@@ -24,6 +24,14 @@ return {
         mux = { enabled = true, backend = "tmux", create = "split", split = { size = 0.35 } },
       },
     },
+    config = function(_, opts)
+      require("sidekick").setup(opts)
+      -- OpenCode 2 no longer has the web address that sidekick sends text to, so
+      -- the text is lost. Without that route, sidekick pastes into the tmux pane.
+      local session = require("sidekick.cli.session")
+      session.setup()
+      session.backends.opencode = nil
+    end,
     keys = {
       { "<leader>at", send("{this}"), mode = { "n", "x" }, desc = "Send This" },
       { "<leader>af", send("{file}"), desc = "Send File" },
