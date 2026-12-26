@@ -48,6 +48,7 @@ link tmux/tmux.conf "$HOME/.config/tmux/tmux.conf"
 link ghostty/config.ghostty "$HOME/.config/ghostty/config.ghostty"
 link zsh/dev.zsh "$HOME/.config/zsh/dev.zsh"
 link dev/config "$HOME/.config/dev/config"
+link opencode/opencode.json "$HOME/.config/opencode/opencode.json"
 link bin/dev "$HOME/.local/bin/dev"
 
 # shellcheck disable=SC2016  # written to .zshrc as is

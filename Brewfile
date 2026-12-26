@@ -8,6 +8,8 @@ brew "fzf"               # the folder picker
 brew "lazygit"           # git screen
 brew "gh"                # GitHub from the command line
 brew "zoxide"            # remembers folders you visit
+brew "opencode"          # the AI agent, works with any model
+brew "ollama"            # runs models on this Mac
 cask "ghostty"           # the terminal app
 cask "font-jetbrains-mono-nerd-font"
 

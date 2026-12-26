@@ -2,7 +2,7 @@
 
 One terminal window with your editor and file tree, a shell, and an AI agent side by side. A fuzzy picker switches folders. Course folders open with the AI off.
 
-[Setup](#setup) · [Shortcuts](#shortcuts) · [AI on and off](#ai-on-and-off) · [Make it yours](#make-it-yours)
+[Setup](#setup) · [Shortcuts](#shortcuts) · [AI on and off](#ai-on-and-off) · [Models](#models) · [Make it yours](#make-it-yours)
 
 | Part | Job |
 | --- | --- |
@@ -10,6 +10,8 @@ One terminal window with your editor and file tree, a shell, and an AI agent sid
 | tmux | Splits the window into panes and keeps one session per folder |
 | Neovim with LazyVim | The editor: file tree, search, completion, errors, debugging |
 | sidekick.nvim | Sends code from the editor to the agent in the next pane |
+| OpenCode | The AI agent. It works with local, hosted and Claude models |
+| Ollama | Runs a model on this Mac |
 | `dev` | A small script that opens a folder with all of the above |
 
 ## Setup
@@ -53,11 +55,15 @@ For a Mac. Run these one at a time in Terminal.
    touch ~/school/.noai
    ```
 
-7. Install Claude Code, the agent that opens beside your editor. Run `claude` once to sign in. To use another agent, install it and change `DEV_AGENT` in `dev/config`.
+7. Set up the local model that OpenCode uses. The download is about 4 GB.
 
    ```sh
-   brew install --cask claude-code
+   brew services start ollama
+   ollama pull qwen3.5:4b
+   ollama create qwen-local -f ~/dotfiles/opencode/Modelfile
    ```
+
+   Claude Code is optional. Install it with `brew install --cask claude-code`, run `claude` once to sign in, then open it with `dev --agent claude`.
 
 8. Open Ghostty and run `dev ~/code`. The first start takes a few minutes while Neovim downloads its plugins and language tools.
 
@@ -76,6 +82,7 @@ If something looks wrong, run `:checkhealth` inside Neovim. To update later, run
 | `dev` | Pick a folder from a list |
 | `dev .` | Open the current folder |
 | `dev --no-ai .` | Open it with AI off |
+| `dev --agent claude .` | Open it with another agent, in its own session |
 | `v file` | Open a file in Neovim |
 | `lg` | Git screen |
 | `z name` | Jump to a folder you have visited |
@@ -201,6 +208,18 @@ You still get completion and error checking. Those come from language tools, not
 
 This is a default, not a lock. You can still type an agent's name in the shell.
 
+## Models
+
+OpenCode opens with the local model. Type `/models` inside it to switch. Settings are in `opencode/opencode.json`:
+
+- It asks before it edits a file or runs a command. Only `git status`, `git diff` and `git log` run without asking.
+- OpenCode's own hosted models are turned off, so code is not sent to them. Remove the `policies` entry to use them.
+- The local model answers without thinking first, which is much faster. For a harder question, pick its `think` variant.
+- Check the local model's work with `git diff`. It is small, and it sometimes says it fixed something when it did not.
+- `limit.context` must match `num_ctx` in `opencode/Modelfile`. After changing the Modelfile, run the `ollama create` line from [Setup](#setup) again.
+
+`DEV_AGENT` in `dev/config` sets which agent opens by default. A project that is already open keeps its agent until you close it: run `tmux kill-session` inside it, then `dev` again.
+
 ## Languages
 
 Python, C and C++, Java, and JavaScript and TypeScript are on to start with.
@@ -219,6 +238,7 @@ To change them, run `:LazyExtras` in Neovim, move to a `lang.` line, press `x`, 
 | `ghostty/config.ghostty` | Font, terminal colours and which cursor effects run |
 | `ghostty/shaders/` | Cursor effect settings, at the top of each file |
 | `dev/config` | Project folders and agent |
+| `opencode/` | Models and what the agent may do without asking |
 
 `nvim/lazy-lock.json` pins the plugin versions that were tested. `:Lazy update` moves to newer ones, and `:Lazy restore` returns to the pinned ones.
 

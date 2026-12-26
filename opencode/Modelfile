@@ -1,0 +1,9 @@
+# The local model for OpenCode. Build it with:
+#   ollama pull qwen3.5:4b
+#   ollama create qwen-local -f ~/dotfiles/opencode/Modelfile
+FROM qwen3.5:4b
+
+# How much text the model can hold at once. On a 16 GB Mac, 48k ran without
+# swapping and 64k did not. Keep this the same as limit.context in
+# opencode.json, which is the limit that OpenCode goes by.
+PARAMETER num_ctx 49152
