@@ -18,7 +18,7 @@ EOF
 }
 
 DEV_ROOTS="$HOME/code:$HOME/school"
-DEV_AGENT="claude"
+DEV_AGENT="opencode"
 config="${XDG_CONFIG_HOME:-$HOME/.config}/dev/config"
 # shellcheck source=/dev/null
 [ -f "$config" ] && . "$config"
