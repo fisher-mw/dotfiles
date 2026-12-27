@@ -76,6 +76,7 @@ If something looks wrong, run `:checkhealth` inside Neovim. To update later, run
 | `dev` | Pick a folder from a list |
 | `dev .` | Open the current folder |
 | `dev --no-ai .` | Open it with AI off |
+| `dev --agent codex .` | Open it with another agent, in its own session |
 | `v file` | Open a file in Neovim |
 | `lg` | Git screen |
 | `z name` | Jump to a folder you have visited |
