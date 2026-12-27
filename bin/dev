@@ -4,11 +4,13 @@ set -eu
 
 usage() {
   cat <<'EOF'
-Usage: dev [--no-ai] [folder]
+Usage: dev [--no-ai | --agent name] [folder]
 
   dev                 pick a folder from a list
   dev .               open this folder
   dev --no-ai folder  open a folder with AI off
+  dev --agent codex folder
+                      open a folder with another agent, in its own session
 
 A folder with a .noai file in it, or in any folder above it, always opens
 with AI off. Settings are in ~/.config/dev/config.
@@ -20,12 +22,20 @@ DEV_AGENT="claude"
 config="${XDG_CONFIG_HOME:-$HOME/.config}/dev/config"
 # shellcheck source=/dev/null
 [ -f "$config" ] && . "$config"
+default_agent="$DEV_AGENT"
 
 ai=1
+asked=""
 target=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --no-ai) ai=0 ;;
+    --agent)
+      [ $# -ge 2 ] && [ -n "$2" ] || { echo "dev: --agent needs a name, such as codex" >&2; exit 2; }
+      asked="$2"
+      shift
+      ;;
+    --agent=?*) asked="${1#--agent=}" ;;
     -h | --help) usage; exit 0 ;;
     -*) usage >&2; exit 2 ;;
     *) target="$1" ;;
@@ -46,6 +56,11 @@ list_folders() {
   zoxide query --list 2>/dev/null || true
 }
 
+if [ -n "$asked" ]; then
+  command -v "${asked%% *}" >/dev/null 2>&1 || { echo "dev: agent not installed: ${asked%% *}" >&2; exit 1; }
+  DEV_AGENT="$asked"
+fi
+
 if [ -z "$target" ]; then
   # Exit status 130 means you pressed Esc.
   target=$(list_folders | awk '!seen[$0]++' | fzf --prompt='Folder> ' --reverse --preview 'ls -A {}') || exit 0
@@ -64,7 +79,13 @@ done
 
 # tmux does not allow dots or colons in session names
 name=$(basename "$dir" | tr -c 'A-Za-z0-9_\n-' '_')
-[ "$ai" = 0 ] && name="$name-noai"
+if [ "$ai" = 0 ]; then
+  name="$name-noai"
+  [ -z "$asked" ] || echo "dev: AI is off for this folder, so --agent is ignored" >&2
+elif [ "$DEV_AGENT" != "$default_agent" ]; then
+  # Another agent gets its own session, so it never reopens the default one
+  name="$name-$(basename "${DEV_AGENT%% *}" | tr -c 'A-Za-z0-9_\n-' '_')"
+fi
 
 # Two different folders with the same name get different sessions
 if tmux has-session -t "=$name" 2>/dev/null; then
