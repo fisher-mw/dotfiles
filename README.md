@@ -187,7 +187,6 @@ These exist only when AI is on.
 | Keys | Does |
 | --- | --- |
 | `Space u k` | Vim coach on or off |
-| `Space u v` | Motion hints on or off |
 | `Space u S` | Smooth scrolling on or off |
 | `Space u f` | Format on save, on or off |
 | `:Tutor` | Neovim's own tutorial |
