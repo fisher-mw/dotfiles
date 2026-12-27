@@ -53,10 +53,10 @@ For a Mac. Run these one at a time in Terminal.
    touch ~/school/.noai
    ```
 
-7. Install Claude Code, the agent that opens beside your editor. Run `claude` once to sign in. To use another agent, install it and change `DEV_AGENT` in `dev/config`.
+7. Install OpenCode, the agent that opens beside your editor. Its settings and models are in the [`model-lab`](https://github.com/fisher-mw/model-lab) repo, so follow the setup there. To use another agent, install it and change `DEV_AGENT` in `dev/config`.
 
    ```sh
-   brew install --cask claude-code
+   brew install opencode
    ```
 
 8. Open Ghostty and run `dev ~/code`. The first start takes a few minutes while Neovim downloads its plugins and language tools.
@@ -76,7 +76,7 @@ If something looks wrong, run `:checkhealth` inside Neovim. To update later, run
 | `dev` | Pick a folder from a list |
 | `dev .` | Open the current folder |
 | `dev --no-ai .` | Open it with AI off |
-| `dev --agent codex .` | Open it with another agent, in its own session |
+| `dev --agent claude .` | Open it with another agent, in its own session |
 | `v file` | Open a file in Neovim |
 | `lg` | Git screen |
 | `z name` | Jump to a folder you have visited |

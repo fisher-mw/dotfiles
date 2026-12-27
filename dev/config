@@ -3,7 +3,7 @@
 # Folders that hold your projects, separated by colons.
 DEV_ROOTS="$HOME/code:$HOME/school"
 
-# The command line AI agent to open beside the editor: claude, codex, gemini
+# The command line AI agent to open beside the editor: opencode, claude, codex
 # and so on. Leave it empty for no agent pane. To use another one just once, run
-# `dev --agent codex .`
-DEV_AGENT="claude"
+# `dev --agent claude .`
+DEV_AGENT="opencode"

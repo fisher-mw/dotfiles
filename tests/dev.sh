@@ -11,11 +11,11 @@ mkdir -p "$tmp/bin" "$tmp/config/tmux" "$tmp/config/dev" "$tmp/code/app" "$tmp/o
 touch "$tmp/school/.noai"
 # A login shell would put the real programs ahead of the stand-ins
 echo 'set -g default-command /bin/sh' >"$tmp/config/tmux/tmux.conf"
-for p in nvim claude codex; do
+for p in nvim opencode codex; do
   printf '#!/bin/sh\necho stand-in-%s\nexec sleep 60\n' "$p" >"$tmp/bin/$p"
   chmod +x "$tmp/bin/$p"
 done
-echo 'DEV_AGENT="claude"' >"$tmp/config/dev/config"
+echo 'DEV_AGENT="opencode"' >"$tmp/config/dev/config"
 
 fail=0
 check() { # name, expected, actual
@@ -38,7 +38,7 @@ started() { # session, agent: did the stand-in for this agent run in a pane?
 
 dev "$tmp/code/app"
 check "default: three panes" 3 "$(panes app)"
-check "default: starts claude" yes "$(started app claude)"
+check "default: starts opencode" yes "$(started app opencode)"
 dev "$tmp/code/app"
 check "reopening reuses the session" 1 "$(sessions)"
 dev --agent codex "$tmp/code/app"
@@ -46,7 +46,7 @@ check "--agent: own session" 3 "$(panes app-codex)"
 check "--agent: starts codex" yes "$(started app-codex codex)"
 dev --agent=codex "$tmp/code/app"
 check "--agent=name reuses it" 2 "$(sessions)"
-dev --agent claude "$tmp/code/app"
+dev --agent opencode "$tmp/code/app"
 check "naming the default reuses its session" 2 "$(sessions)"
 dev --no-ai "$tmp/code/app"
 check "--no-ai: no agent pane" 2 "$(panes app-noai)"
